@@ -1,0 +1,6 @@
+********************** START  ENCRYPT-A-NOTE *************************
+EAN/2/aes-256-gcm/pbkdf2-sha256/600000/256
+salt=Yxe5mLnaJhEZRqdETR1h9A== nonce=02ZxrxJFZYAEYqh3
+vzjhmDFUtrgmSXuIdjqW5NaenPuBGtcpfHriQGZrRhRsbadiyCFFFBlDHff20LzT
+9ujFhWn+mmR9HXi+m4Wozlw5pXFBktociP+i537yQEyF0iEaiMJ3Fwe/
+**********************  END   ENCRYPT-A-NOTE *************************

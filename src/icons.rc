@@ -1,0 +1,25 @@
+// Toolbar glyphs, compiled into the EXE as RCDATA so the program stays a single
+// file.  Two sizes: 16 px for 96 DPI, 32 px for 120 DPI and above, chosen at
+// runtime from Screen.PixelsPerInch.  Sources: src\icons\README.md.
+
+EANICON_NEW     RCDATA "icons\\new.png"
+EANICON_OPEN    RCDATA "icons\\open.png"
+EANICON_SAVE    RCDATA "icons\\save.png"
+EANICON_CUT     RCDATA "icons\\cut.png"
+EANICON_COPY    RCDATA "icons\\copy.png"
+EANICON_PASTE   RCDATA "icons\\paste.png"
+EANICON_DELETE  RCDATA "icons\\delete.png"
+EANICON_UNDO    RCDATA "icons\\undo.png"
+EANICON_ENCRYPT RCDATA "icons\\encrypt.png"
+EANICON_DECRYPT RCDATA "icons\\decrypt.png"
+
+EANICON_NEW_2X     RCDATA "icons\\2x\\new.png"
+EANICON_OPEN_2X    RCDATA "icons\\2x\\open.png"
+EANICON_SAVE_2X    RCDATA "icons\\2x\\save.png"
+EANICON_CUT_2X     RCDATA "icons\\2x\\cut.png"
+EANICON_COPY_2X    RCDATA "icons\\2x\\copy.png"
+EANICON_PASTE_2X   RCDATA "icons\\2x\\paste.png"
+EANICON_DELETE_2X  RCDATA "icons\\2x\\delete.png"
+EANICON_UNDO_2X    RCDATA "icons\\2x\\undo.png"
+EANICON_ENCRYPT_2X RCDATA "icons\\2x\\encrypt.png"
+EANICON_DECRYPT_2X RCDATA "icons\\2x\\decrypt.png"

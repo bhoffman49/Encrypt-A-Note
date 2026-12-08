@@ -1,0 +1,6 @@
+********************** START  ENCRYPT-A-NOTE *************************
+EAN/2/aes-256-gcm/none/0/0
+salt=GouQbuuIzOVFZOwsAx+Wdg== nonce=7BaZecez2TL4S4kR
+2Zhcsr18b46xNRhsLuNBtTMBsmBlSiyF8tr5RlcSgax2qwSTS82ifLbxDyiozoH8
+0qc5Hy2ndxBjCXYx+5bz4QFib1YBr4ucxmEk5po6zOBwhvjmMpg=
+**********************  END   ENCRYPT-A-NOTE *************************

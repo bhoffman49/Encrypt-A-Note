@@ -1,0 +1,6 @@
+********************** START  ENCRYPT-A-NOTE *************************
+EAN/2/aes-256-cbc-hmac/pbkdf2-sha256/600000/512
+salt=FelMsxpeLkIrWNaB2WLyGw== nonce=2azgseEcLUK0/gmZbFncNQ==
+gYGpHuwmH/CRC9AbAuLb6kmEnyXw4SI+7iCzgP3tz2b6xi8HVaW4eWyvr1HN8CVM
+dfDXnxkGnTxt0r5H7z9DM31tXVIO0Un/qA+15PqgRQo=
+**********************  END   ENCRYPT-A-NOTE *************************
