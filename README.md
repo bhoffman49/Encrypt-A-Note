@@ -8,6 +8,12 @@ types the same phrase.
 **No keys, no accounts, no registration. If the phrase is lost, the note is
 lost.**
 
+## Screenshots
+
+| Main window | Passphrase | About |
+|---|---|---|
+| ![Main window](docs/screenshots/main-window.png) | ![Passphrase dialog](docs/screenshots/passphrase-dialog.png) | ![About box](docs/screenshots/about.png) |
+
 ## What it does
 
 - Three ciphers, chosen from a drop-down in the toolbar:
