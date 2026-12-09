@@ -5,7 +5,7 @@ interface
 
 const
   EanProduct   = 'Encrypt-A-Note';
-  EanVersion   = '0.1.0';
+  EanVersion   = '0.1.1';
   EanCopyright = 'Free software.  No registration, no nag screen.';
   EanTagLine   = 'Passphrase-protected notes for e-mail and chat.';
 

@@ -22,7 +22,6 @@ type
     btnOK: TButton;
     btnCancel: TButton;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure chkShowClick(Sender: TObject);
     procedure chkNoPhraseClick(Sender: TObject);
   private
@@ -31,6 +30,9 @@ type
   public
     function GetPhrase: string;
     function GetNoPhrase: Boolean;
+    /// <summary> Overwrites and clears the phrase edit. Call only after the
+    ///   phrase has been read; wiping earlier (e.g. in OnClose) loses it. </summary>
+    procedure WipePhrase;
     property Kind: TEanPhraseKind read FKind write FKind;
     property Prompt: string read FPrompt write FPrompt;
     property Phrase: string read GetPhrase;
@@ -65,6 +67,9 @@ begin
       ANoPhrase := F.NoPhrase;
       Phrase := F.Phrase;
     end;
+    { Overwrite the edit buffer only AFTER the phrase has been read above.
+      Doing this in OnClose wiped it before this function could read it. }
+    F.WipePhrase;
   finally
     F.Free;
   end;
@@ -111,12 +116,13 @@ begin
   ActiveControl := edtPhrase;
 end;
 
-procedure TfrmPassword.FormClose(Sender: TObject; var Action: TCloseAction);
+procedure TfrmPassword.WipePhrase;
 begin
   { Best effort only, not a guarantee (docs\CRYPTO.md, Key material handling):
     overwrite the typed phrase before the edit control, and the Win32 window
     text buffer behind it, is torn down -- so what gets freed is filler, not
-    the phrase. }
+    the phrase.  Must run AFTER the caller has read the phrase (see AskPhrase);
+    an earlier OnClose wipe lost it before encryption could read it. }
   if edtPhrase.Text <> '' then
     edtPhrase.Text := StringOfChar('0', Length(edtPhrase.Text));
   edtPhrase.Text := '';

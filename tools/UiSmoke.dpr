@@ -76,7 +76,6 @@ var
   Reg: TfrmRegister;
   Pwd: TfrmPassword;
   Help: TfrmHelp;
-  CloseAction: TCloseAction;
   I: Integer;
   AnyMojibake: Boolean;
 begin
@@ -202,13 +201,19 @@ begin
       Help.Free;
     end;
 
-    { --- the password dialog overwrites the phrase when it closes --- }
+    { --- passphrase read-then-wipe order (regression: a clear-on-close hook
+          wiped the phrase before AskPhrase could read it, breaking encryption) --- }
     Pwd := TfrmPassword.Create(nil);
     try
       Pwd.edtPhrase.Text := 'correct horse battery staple';
-      CloseAction := caHide;
-      Pwd.FormClose(Pwd, CloseAction);
-      Check('password field is cleared on close', Pwd.edtPhrase.Text = '',
+      { AskPhrase reads F.Phrase after ShowModal returns; it must still be there }
+      Check('phrase is readable (not wiped early)',
+        Pwd.Phrase = 'correct horse battery staple', Pwd.Phrase);
+      { no OnClose handler may wipe it before the caller reads it }
+      Check('no premature clear-on-close hook', not Assigned(Pwd.OnClose));
+      { WipePhrase, called after the read, clears the edit buffer }
+      Pwd.WipePhrase;
+      Check('WipePhrase clears the field', Pwd.edtPhrase.Text = '',
         '[' + Pwd.edtPhrase.Text + ']');
     finally
       Pwd.Free;

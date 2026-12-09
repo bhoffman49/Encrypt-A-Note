@@ -1,7 +1,12 @@
 # Encrypt-A-Note — status and resume notes
 
-Version **0.1.0**, built 2026-12-07. This is the first working build: the
+Version **0.1.1**, built 2026-12-08. This is the first working build: the
 engine, the envelope and all four windows exist and the app runs.
+
+**0.1.1 fixes a critical regression in 0.1.0**: the passphrase dialog wiped
+its own field as it closed, *before* the encrypt/decrypt code could read it,
+so every attempt reported "A phrase is required". The wipe now runs after the
+caller reads the phrase. Regression tests added to tools\UiSmoke.dpr.
 
 ## What works
 

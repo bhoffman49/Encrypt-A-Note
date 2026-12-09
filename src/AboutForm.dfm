@@ -32,7 +32,7 @@ object frmAbout: TfrmAbout
     Top = 58
     Width = 300
     Height = 17
-    Caption = 'Version 0.1.0'
+    Caption = 'Version 0.1.1'
   end
   object lblTagLine: TLabel
     Left = 27
